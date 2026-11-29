@@ -10,6 +10,37 @@ The minor version will be incremented upon a breaking change and the patch versi
 
 ## [Unreleased]
 
+## 2026-11-27
+
+- yellowstone-grpc-geyser 17.0.3
+
+### Misc
+
+- plugin: build against agave 4.4.2, a stability release for all nodes.
+
+## 2026-11-16
+
+- yellowstone-grpc-geyser 17.0.2
+
+### Features
+
+- plugin: filter names count in the weight of a Subscribe queue update. An update weighs one more unit per `grpc.capacities.weight_filter_name_data_unit` bytes of its filter names, on top of its scaled weight. The default is `1024`, and `0` turns it off. An update that matched many filters with long names used to weigh the same as an update with no names.
+
+### Fixes
+
+- plugin: closing the last stream of a subscriber id no longer panics when another subscriber id shares its `yellowstone_grpc_geyser_concurrent_subscribe_per_subscriber_id` series. Prometheus keys a series by a 64-bit hash of the id, so two ids can share one. The panic happened while the plugin held the subscription tracker lock, so every later `Subscribe`, `SubscribeDeshred` and `SubscribeGossip` call failed until the plugin reloaded.
+
+## 2026-11-10
+
+- yellowstone-grpc-geyser 17.0.1
+
+### Misc 
+
+- plugin: updating base geyser version
+- plugin: a subscribe request fails with `InvalidArgument` when a memcmp offset plus its data length overflows, or when an accounts data slice offset plus its length overflows. The plugin used to accept such a data slice and disconnect the client when it encoded the next account update. [#941](https://github.com/rpcpool/yellowstone-grpc/pull/941)
+
+## 2026-11-05
+
 - yellowstone-grpc-geyser 17.0.0
 
 ### Fixes
